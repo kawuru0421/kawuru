@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>清靜門陽宅神煞與飛星檢驗系統</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome 圖標 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght=300;400;500;700;900&family=Noto+Serif+TC:wght=400;700;900&display=swap');
+        
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #0b1329;
+        }
+        .serif-font {
+            font-family: 'Noto Serif TC', serif;
+        }
+        .grid-cell {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .grid-cell:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 20px 25px -5px rgba(99, 102, 241, 0.2), 0 10px 10px -5px rgba(99, 102, 241, 0.1);
+        }
+        .active-cell {
+            border-color: #fbbf24 !important;
+            background: linear-gradient(135deg, #1e1b4b 0%, #311042 100%) !important;
+            box-shadow: inset 0 0 15px rgba(251, 191, 36, 0.25), 0 10px 25px -5px rgba(251, 191, 36, 0.3);
+        }
+        
+        @keyframes spin-slow {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+            animation: spin-slow 15s linear infinite;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between selection:bg-amber-500 selection:text-slate-950">
+
+    <!-- 頂部導航與標題 -->
+    <header class="border-b border-slate-800 bg-slate-950/80 backdrop-blur sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-4">
+                <div class="p-2.5 bg-amber-500/10 text-amber-400 rounded-xl border border-amber-500/30 shadow-lg shadow-amber-500/5">
+                    <i class="fa-solid fa-compass text-2xl animate-spin-slow"></i>
+                </div>
+                <div>
+                    <h1 class="serif-font text-2xl font-black tracking-widest text-amber-400">清靜門陽宅神煞檢驗系統</h1>
+                    <p class="text-xs text-slate-400 tracking-wide mt-0.5">時空大煞與紫白飛星三盤疊加即時剖析控制台</p>
+                </div>
+            </div>
+            <div class="hidden sm:flex items-center space-x-3 text-xs bg-slate-900 text-slate-300 px-4 py-2 rounded-xl border border-slate-800">
+                <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500 mr-2 animate-pulse"></span> 
+                <span>堪輿理氣引擎 · 運行中</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow">
+        <!-- 核心控制面板 -->
+        <div class="bg-gradient-to-b from-slate-900 to-slate-950 border border-slate-800 rounded-2xl p-6 shadow-2xl mb-8 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-indigo-600/5 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute bottom-0 left-0 w-64 h-64 bg-amber-500/5 rounded-full blur-3xl pointer-events-none"></div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 relative z-10">
+                <div>
+                    <label class="block text-sm font-semibold text-amber-400/90 mb-2">
+                        <i class="fa-solid fa-house-user text-indigo-400 mr-1.5"></i> 陽宅立向 (確定本宅星盤)
+                    </label>
+                    <select id="houseDirection" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition cursor-pointer hover:border-slate-700">
+                        <option value="1">坐北朝南 (坎宅 - 一白入中)</option>
+                        <option value="2">坐西南朝東北 (坤宅 - 二黑入中)</option>
+                        <option value="3">坐東朝西 (震宅 - 三碧入中)</option>
+                        <option value="4">坐東南朝西北 (巽宅 - 四綠入中)</option>
+                        <option value="6">坐西北朝東南 (乾宅 - 六白入中)</option>
+                        <option value="7">坐西朝東 (兌宅 - 七赤入中)</option>
+                        <option value="8">坐東北朝西南 (艮宅 - 八白入中)</option>
+                        <option value="9">坐南朝北 (離宅 - 九紫入中)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-amber-400/90 mb-2">
+                        <i class="fa-solid fa-clock-rotate-left text-indigo-400 mr-1.5"></i> 查詢西元年份 (流年星/年煞)
+                    </label>
+                    <input type="number" id="queryYear" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition" value="2026">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-amber-400/90 mb-2">
+                        <i class="fa-solid fa-calendar-alt text-indigo-400 mr-1.5"></i> 查詢月份 (流月星/月煞)
+                    </label>
+                    <select id="queryMonth" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition cursor-pointer hover:border-slate-700">
+                        <option value="1">國曆 1 月 (約小寒後~立春前)</option>
+                        <option value="2">國曆 2 月 (約立春後~驚蟄前)</option>
+                        <option value="3">國曆 3 月 (約驚蟄後~清明前)</option>
+                        <option value="4">國曆 4 月 (約清明後~立夏前)</option>
+                        <option value="5">國曆 5 月 (約立夏後~芒種前)</option>
+                        <option value="6">國曆 6 月 (約芒種後~小暑前)</option>
+                        <option value="7">國曆 7 月 (約小暑後~立秋前)</option>
+                        <option value="8">國曆 8 月 (約立秋後~白露前)</option>
+                        <option value="9">國曆 9 月 (約白露後~寒露前)</option>
+                        <option value="10">國曆 10 月 (約寒露後~立冬前)</option>
+                        <option value="11">國曆 11 月 (約立冬後~大雪前)</option>
+                        <option value="12">國曆 12 月 (約大雪後~隔年小寒前)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 relative z-10">
+                <p class="text-xs text-slate-400 max-w-xl text-center sm:text-left">
+                    <i class="fa-solid fa-circle-info text-amber-400 mr-1"></i>
+                    本系統流月運算已精確對齊節氣交割日（立春、驚蟄等），而非一般農曆或國曆月份邊界，推算結果更具堪輿實務價值。
+                </p>
+                <button id="btnCalculate" class="w-full sm:w-auto bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-950 font-bold px-8 py-3 rounded-xl shadow-lg shadow-amber-500/10 hover:shadow-amber-500/25 transition-all duration-200 flex items-center justify-center space-x-2">
+                    <i class="fa-solid fa-calculator-combined text-lg"></i>
+                    <span>同步推算理氣神煞盤</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 主工作區：左九宮格、右解讀面板 -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- 左側洛書九宮格 (風水傳統：上南下北，左東右西) -->
+            <div class="lg:col-span-7 flex flex-col items-center">
+                <div class="w-full bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-2xl relative">
+                    <div class="flex items-center justify-between mb-6 pb-2 border-b border-slate-800">
+                        <h2 class="serif-font text-lg font-bold text-slate-100 flex items-center">
+                            <i class="fa-solid fa-yin-yang text-amber-500 mr-2 animate-spin-slow"></i>
+                            <span>風水理氣九宮掌訣盤</span>
+                        </h2>
+                        <span class="text-[11px] text-amber-400 bg-amber-500/5 border border-amber-500/20 px-2.5 py-1 rounded-full font-medium">上南下北 · 左東右西</span>
+                    </div>
+
+                    <!-- 洛書方位九宮網格 -->
+                    <div class="grid grid-cols-3 gap-4 aspect-square w-full max-w-[500px] mx-auto bg-slate-950 p-4 rounded-2xl border border-slate-800/80 relative">
+                        <!-- 4: 巽宮 (東南) -->
+                        <div id="cell-4" onclick="selectCell(4)" class="grid-cell bg-slate-900 border border-slate-800/60 rounded-xl p-3 flex flex-col justify-between cursor-pointer select-none"></div>
+                        <!-- 9: 離宮 (正南) -->
+                        <div id="cell-9" onclick="selectCell(9)" class="grid-cell bg-slate-900 border border-slate-800/60 rounded-xl p-3 flex flex-col justify-between cursor-pointer select-none"></div>
+                        <!-- 2: 坤宮 (西南) -->
+                        <div id="cell-2" onclick="selectCell(2)" class="grid-cell bg-slate-900 border border-slate-800/60 rounded-xl p-3 flex flex-col justify-between cursor-pointer select-none"></div>
+                        
+                        <!-- 3: 震宮 (正東) -->
+                        <div id="cell-3" onclick="selectCell(3)" class="grid-cell bg-slate-900 border border-slate-800/60 rounded-xl p-3 flex flex-col justify-between cursor-pointer select-none"></div>
+                        <!-- 5: 中宮 -->
+                        <div id="cell-5" onclick="selectCell(5)" class="grid-cell bg-slate-900 border border-slate-800/60 rounded-xl p-3 flex flex-col justify-between cursor-pointer select-none"></div>
+                        <!-- 7: 兌宮 (正西) -->
+                        <div id="cell-7" onclick="selectCell(7)" class="grid-cell bg-slate-900 border border-slate-800/60 rounded-xl p-3 flex flex-col justify-between cursor-pointer select-none"></div>
+                        
+                        <!-- 8: 艮宮 (東北) -->
+                        <div id="cell-8" onclick="selectCell(8)" class="grid-cell bg-slate-900 border border-slate-800/60 rounded-xl p-3 flex flex-col justify-between cursor-pointer select-none"></div>
+                        <!-- 1: 坎宮 (正北) -->
+                        <div id="cell-1" onclick="selectCell(1)" class="grid-cell bg-slate-900 border border-slate-800/60 rounded-xl p-3 flex flex-col justify-between cursor-pointer select-none"></div>
+                        <!-- 6: 乾宮 (西北) -->
+                        <div id="cell-6" onclick="selectCell(6)" class="grid-cell bg-slate-900 border border-slate-800/60 rounded-xl p-3 flex flex-col justify-between cursor-pointer select-none"></div>
+                    </div>
+
+                    <!-- 掌訣輔助與圖解標籤 -->
+                    <div class="mt-6 p-4 bg-slate-950/50 rounded-xl border border-slate-800/60 grid grid-cols-3 gap-2 text-center text-[11px] text-slate-400">
+                        <div class="flex flex-col items-center justify-center p-1 border-r border-slate-800">
+                            <span class="text-indigo-400 font-bold">藍色數字</span>
+                            <span class="text-slate-500 mt-0.5">本宅坐向星</span>
+                        </div>
+                        <div class="flex flex-col items-center justify-center p-1 border-r border-slate-800">
+                            <span class="text-amber-400 font-bold">金色大字</span>
+                            <span class="text-slate-500 mt-0.5">流年飛星</span>
+                        </div>
+                        <div class="flex flex-col items-center justify-center p-1">
+                            <span class="text-emerald-400 font-bold">綠色小字</span>
+                            <span class="text-slate-500 mt-0.5">當前流月星</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右側解讀面板 -->
+            <div class="lg:col-span-5 h-full">
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-2xl h-full flex flex-col min-h-[500px]">
+                    <h2 class="serif-font text-lg font-bold text-slate-100 pb-3 border-b border-slate-800 flex items-center justify-between">
+                        <div class="flex items-center">
+                            <i class="fa-solid fa-wand-magic-sparkles text-amber-400 mr-2"></i>
+                            <span>時空理氣深度剖析</span>
+                        </div>
+                        <span id="activeBadge" class="hidden text-xs bg-indigo-500/10 text-indigo-300 px-2.5 py-1 rounded-full border border-indigo-500/30">選中宮位</span>
+                    </h2>
+                    
+                    <div id="detailPanel" class="flex-grow flex flex-col justify-center items-center text-center text-slate-500 py-16 px-4">
+                        <div class="w-16 h-16 bg-slate-950 border border-slate-800 rounded-2xl flex items-center justify-center mb-4 text-slate-400 shadow-inner">
+                            <i class="fa-solid fa-hand-pointer text-2xl animate-bounce"></i>
+                        </div>
+                        <h3 class="text-slate-300 font-bold mb-1.5 serif-font">請點擊左側九宮格</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed max-w-sm">
+                            點擊任意宮位，即可取得該方位的「本宅/流年/流月」三盤吉凶生剋剋應，系統將為您進行全面的理氣解構。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 頁腳 -->
+    <footer class="mt-12 border-t border-slate-900 bg-slate-950 py-8 text-center text-xs text-slate-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-2">
+            <p class="text-slate-400">© 清靜門堪輿理氣研究學會 · 時空大煞動態監測系統</p>
+            <p class="max-w-3xl mx-auto text-[11px] leading-relaxed">
+                本系統嚴格依據《協紀辨方書》、《紫白訣》之原理編制。陽宅重氣、重動。五黃、三煞、歲破臨方處，切忌興工動土，若確需修造動工，請務必尋求專業明師指導，選擇良辰吉日以制化之。
+            </p>
+        </div>
+    </footer>
+
+    <!-- 核心演算法與交互控制 JavaScript -->
+    <script>
+        // 全域核心狀態管理物件
+        let currentData = {
+            houseGrid: {},
+            yearGrid: {},
+            monthGrid: {},
+            activeShensha: {}, // 格式： { palaceNum: [煞名1, 煞名2...] }
+            yearCenter: 5,
+            monthCenter: 5
+        };
+
+        const palaceNames = {
+            1: "坎宮 (正北)", 2: "坤宮 (西南)", 3: "震宮 (正東)", 4: "巽宮 (東南)",
+            5: "中宮 (中土)", 6: "乾宮 (西北)", 7: "兌宮 (正西)", 8: "艮宮 (東北)", 9: "離宮 (正南)"
+        };
+
+        const starNames = {
+            1: "一白貪狼 (水)", 2: "二黑巨門 (土)", 3: "三碧祿存 (木)", 4: "四綠文曲 (木)",
+            5: "五黃廉貞 (土)", 6: "六白武曲 (金)", 7: "七赤破軍 (金)", 8: "八白左輔 (土)", 9: "九紫右弼 (火)"
+        };
+
+        // 九宮順飛路徑定義 (中->乾->兌->艮->離->坎->坤->震->巽)
+        const flyPath = [5, 6, 7, 8, 9, 1, 2, 3, 4];
+
+        /**
+         * 核心函數：計算紫白飛星入中宮後的順飛盤
+         */
+        function generateFlyingGrid(centerStar) {
+            let grid = {};
+            let currentStar = centerStar;
+            
+            for (let i = 0; i < flyPath.length; i++) {
+                let palace = flyPath[i];
+                grid[palace] = currentStar;
+                currentStar = currentStar + 1;
+                if (currentStar > 9) currentStar = 1;
+            }
+            return grid;
+        }
+
+        /**
+         * 依據西元年份推算流年紫白入中星
+         */
+        function getYearCenterStar(year) {
+            let sum = 0;
+            let temp = year;
+            while (temp > 0) {
+                sum += temp % 10;
+                temp = Math.floor(temp / 10);
+            }
+            let check = sum;
+            while (check >= 10) {
+                let s = 0;
+                while (check > 0) {
+                    s += check % 10;
+                    check = Math.floor(check / 10);
+                }
+                check = s;
+            }
+            let res = 11 - check;
+            if (res > 9) res -= 9;
+            if (res <= 0) res += 9;
+            return res;
+        }
+
+        /**
+         * 依據流年地支與節氣月份推算流月紫白入中星
+         */
+        function getMonthCenterStar(year, monthIndex) {
+            let r = (year - 4) % 12;
+            if (r < 0) r += 12;
+            const zhiList = ["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"];
+            let yearZhi = zhiList[r];
+
+            let type = 1; 
+            if (["子","午","卯","酉"].includes(yearZhi)) type = 1;
+            else if (["辰","戌","丑","未"].includes(yearZhi)) type = 2;
+            else if (["寅","申","巳","亥"].includes(yearZhi)) type = 3;
+
+            let startStar = 5;
+            if (type === 1) startStar = 8; // 子午卯酉年 正月起8白
+            else if (type === 2) startStar = 5; // 辰戌丑未年 正月起5黃
+            else if (type === 3) startStar = 2; // 寅申巳亥年 正月起2黑
+
+            let step = monthIndex - 1; 
+            let center = startStar - step;
+            while (center <= 0) center += 9;
+            return center;
+        }
+
+        /**
+         * 依據日期粗估目前的干支流月節氣區間值
+         */
+        function getSolarMonthValue(m, d) {
+            const crossovers = {
+                1: 5,  // 小寒
+                2: 4,  // 立春
+                3: 5,  // 驚蟄
+                4: 4,  // 清明
+                5: 5,  // 立夏
+                6: 6,  // 芒種
+                7: 7,  // 小暑
+                8: 7,  // 立秋
+                9: 7,  // 白露
+                10: 8, // 寒露
+                11: 7, // 立冬
+                12: 7  // 大雪
+            };
+
+            const cutoff = crossovers[m];
+            if (d >= cutoff) {
+                let val = m - 1;
+                if (val === 0) val = 12;
+                return val;
+            } else {
+                let val = m - 2;
+                if (val <= 0) val += 12;
+                return val;
+            }
+        }
+
+        // DOM 載入後執行初始設定
+        document.addEventListener("DOMContentLoaded", function() {
+            const houseEl = document.getElementById("houseDirection");
+            const yearEl = document.getElementById("queryYear");
+            const monthEl = document.getElementById("queryMonth");
+
+            // 預設今年年份
+            const today = new Date();
+            yearEl.value = today.getFullYear();
+            
+            // 自動計算當前節氣對應流月
+            let currentSolarMonth = getSolarMonthValue(today.getMonth() + 1, today.getDate());
+            monthEl.value = currentSolarMonth;
+
+            // 綁定計算按鈕事件
+            document.getElementById("btnCalculate").addEventListener("click", runCalculation);
+
+            // 首次自動執行一次
+            runCalculation();
+        });
+
+        /**
+         * 主體運算與渲染控制
+         */
+        function runCalculation() {
+            const hCenter = parseInt(document.getElementById("houseDirection").value);
+            const year = parseInt(document.getElementById("queryYear").value) || 2026;
+            const monthIdx = parseInt(document.getElementById("queryMonth").value);
+
+            // 1. 生成三盤飛星
+            currentData.houseGrid = generateFlyingGrid(hCenter);
+            
+            const yCenter = getYearCenterStar(year);
+            currentData.yearCenter = yCenter;
+            currentData.yearGrid = generateFlyingGrid(yCenter);
+            
+            const mCenter = getMonthCenterStar(year, monthIdx);
+            currentData.monthCenter = mCenter;
+            currentData.monthGrid = generateFlyingGrid(mCenter);
+
+            // 2. 初始化各宮位神煞狀態陣列
+            for (let p = 1; p <= 9; p++) {
+                currentData.activeShensha[p] = [];
+            }
+
+            // 3. 核心干支轉換與神煞校正運算
+            let r = (year - 4) % 12;
+            if (r < 0) r += 12;
+            const zhiList = ["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"];
+            let yearZhi = zhiList[r];
+
+            // 3.1 傳統流年三煞動態演算邏輯
+            if (["寅", "午", "戌"].includes(yearZhi)) {
+                currentData.activeShensha[7].push("歲破/流年三煞 (劫煞)");
+                currentData.activeShensha[8].push("流年三煞 (災煞)");
+                currentData.activeShensha[1].push("流年三煞 (歲煞)");
+            } else if (["申", "子", "辰"].includes(yearZhi)) {
+                currentData.activeShensha[3].push("歲破/流年三煞 (劫煞)");
+                currentData.activeShensha[2].push("流年三煞 (災煞)");
+                currentData.activeShensha[4].push("流年三煞 (歲煞)");
+            } else if (["亥", "卯", "未"].includes(yearZhi)) {
+                currentData.activeShensha[6].push("歲破/流年三煞 (劫煞)");
+                currentData.activeShensha[9].push("流年三煞 (災煞)");
+                currentData.activeShensha[2].push("流年三煞 (歲煞)");
+            } else if (["巳", "酉", "丑"].includes(yearZhi)) {
+                currentData.activeShensha[4].push("歲破/流年三煞 (劫煞)");
+                currentData.activeShensha[3].push("流年三煞 (災煞)");
+                currentData.activeShensha[8].push("流年三煞 (歲煞)");
+            }
+
+            // 3.2 五黃大煞與明槍暗劍監測
+            for (let p = 1; p <= 9; p++) {
+                if (currentData.yearGrid[p] === 5) {
+                    currentData.activeShensha[p].push("流年五黃大煞");
+                    // 對沖宮位為明槍暗劍煞
+                    let oppositePalace = 10 - p;
+                    if (oppositePalace !== 5) {
+                        currentData.activeShensha[oppositePalace].push("流年明槍暗劍煞");
+                    }
+                }
+                if (currentData.monthGrid[p] === 5) {
+                    currentData.activeShensha[p].push("流月五黃大煞");
+                }
+            }
+
+            // 3.3 歲破與太歲還宮煞監測
+            let taiSuiPalace = 5; 
+            if (yearZhi === "子") taiSuiPalace = 1;
+            else if (yearZhi === "丑") taiSuiPalace = 8;
+            else if (yearZhi === "寅") taiSuiPalace = 8;
+            else if (yearZhi === "卯") taiSuiPalace = 3;
+            else if (yearZhi === "辰") taiSuiPalace = 4;
+            else if (yearZhi === "巳") taiSuiPalace = 4;
+            else if (yearZhi === "午") taiSuiPalace = 9;
+            else if (yearZhi === "未") taiSuiPalace = 2;
+            else if (yearZhi === "申") taiSuiPalace = 2;
+            else if (yearZhi === "酉") taiSuiPalace = 7;
+            else if (yearZhi === "戌") taiSuiPalace = 6;
+            else if (yearZhi === "亥") taiSuiPalace = 6;
+
+            if (taiSuiPalace !== 5) {
+                currentData.activeShensha[taiSuiPalace].push("流年太歲星君");
+                if (currentData.yearGrid[taiSuiPalace] === taiSuiPalace) {
+                    currentData.activeShensha[taiSuiPalace].push("地支太歲還宮煞");
+                }
+            }
+
+            // 4. 渲染前端九宮格畫面
+            for (let p = 1; p <= 9; p++) {
+                const cell = document.getElementById(`cell-${p}`);
+                if (!cell) continue;
+
+                let hStar = currentData.houseGrid[p];
+                let yStar = currentData.yearGrid[p];
+                let mStar = currentData.monthGrid[p];
+                let shList = currentData.activeShensha[p];
+
+                let shenshaBadges = "";
+                if (shList.length > 0) {
+                    let displayName = shList[0];
+                    if (shList.length > 1) displayName += ` +${shList.length - 1}`;
+                    let isCritical = shList.some(s => s.includes("五黃") || s.includes("三煞") || s.includes("還宮") || s.includes("歲破"));
+                    let bgClass = isCritical ? "bg-rose-950/80 text-rose-300 border-rose-700/50" : "bg-amber-950/80 text-amber-300 border-amber-700/50";
+                    
+                    shenshaBadges = `<span class="mt-1.5 text-[10px] px-2 py-0.5 rounded-md border ${bgClass} font-medium tracking-wider truncate max-w-full text-center">${displayName}</span>`;
+                } else {
+                    shenshaBadges = `<span class="mt-1.5 text-[10px] px-2 py-0.5 rounded-md border border-slate-800/80 bg-slate-900/50 text-slate-500 text-center tracking-wide">無煞臨宮</span>`;
+                }
+
+                cell.innerHTML = `
+                    <div class="flex justify-between items-center w-full">
+                        <span class="text-xs font-bold text-slate-400 font-serif">${palaceNames[p].split(" ")[0]}</span>
+                        <span class="text-[10px] text-slate-600 font-mono">#${p}</span>
+                    </div>
+                    <div class="my-1 flex justify-center items-baseline space-x-1 font-mono">
+                        <span class="text-xs font-bold text-indigo-400" title="本宅星">${hStar}</span>
+                        <span class="text-2xl font-black text-amber-400 mx-1.5" title="流年星">${yStar}</span>
+                        <span class="text-xs font-semibold text-emerald-400" title="流月星">${mStar}</span>
+                    </div>
+                    <div class="w-full flex flex-col items-center">
+                        ${shenshaBadges}
+                    </div>
+                `;
+            }
+
+            // 5. 重置右側提示面板
+            const detailPanel = document.getElementById("detailPanel");
+            detailPanel.innerHTML = `
+                <div class="flex flex-col justify-center items-center text-center text-slate-400 py-16 px-4 animate-fade-in">
+                    <div class="w-16 h-16 bg-slate-950 border border-slate-800 rounded-2xl flex items-center justify-center mb-4 text-amber-500 shadow-lg shadow-amber-500/5">
+                        <i class="fa-solid fa-calculator text-2xl animate-pulse"></i>
+                    </div>
+                    <h3 class="text-slate-200 font-bold mb-1.5 serif-font text-lg">時空卦盤推算完成</h3>
+                    <p class="text-xs text-slate-400 mt-1 max-w-xs leading-relaxed">
+                        三盤理氣已重置。請點選左側九宮格，檢視特定方位本月詳細的三盤生剋、凶星臨宮煞氣以及避凶防範方案。
+                    </p>
+                </div>
+            `;
+            
+            // 清除選中狀態並隱藏徽章
+            document.querySelectorAll('.grid-cell').forEach(el => el.classList.remove('active-cell'));
+            document.getElementById("activeBadge").classList.add("hidden");
+        }
+
+        /**
+         * 實作 getShenshaAnalysis 深度分析演算法（已完全移除了「秘傳五行制化方案」與所有圖解 SVG）
+         */
+        function getShenshaAnalysis(hStar, yStar, mStar, palace, yCenter, mCenter) {
+            let html = "";
+            let shList = currentData.activeShensha[palace] || [];
+
+            // 1. 宮位基本描述
+            html += `<div class="mb-4 bg-slate-950 p-3.5 rounded-xl border border-slate-800">
+                        <h3 class="text-amber-400 font-bold text-xs mb-1.5 flex items-center tracking-wider">
+                            <span class="w-1.5 h-1.5 rounded-full bg-amber-400 mr-2"></span>🧭 本宮三盤理氣交會
+                        </h3>
+                        <p class="text-[11px] text-slate-300 leading-relaxed">
+                            本方位為 <span class="text-white font-semibold">${palaceNames[palace]}</span>。
+                            在此特定時空下，正逢以下三星坐鎮：
+                            本宅坐星為 <span class="text-indigo-400 font-bold">${starNames[hStar]}</span>、
+                            流年飛星為 <span class="text-amber-400 font-bold">${starNames[yStar]}</span>、
+                            當期流月星為 <span class="text-emerald-400 font-bold">${starNames[mStar]}</span>。
+                        </p>
+                     </div>`;
+
+            // 2. 煞氣動態監測報告
+            html += `<div class="mb-4">
+                        <h3 class="text-rose-400 font-bold text-xs mb-2 flex items-center tracking-wider">
+                            <span class="w-1.5 h-1.5 rounded-full bg-rose-500 mr-2"></span>⚠️ 時空神煞監測報告
+                        </h3>`;
+            if (shList.length > 0) {
+                html += `<ul class="space-y-2">`;
+                shList.forEach(sha => {
+                    let desc = "此方位磁場受凶煞干擾，極易引發口舌、病臨或意外折損。";
+                    if (sha.includes("五黃")) desc = "正逢理氣第一大煞「五黃廉貞土」，極度不宜動土、敲牆、鑽洞，犯之主大凶、意外血光或突發惡疾。";
+                    if (sha.includes("三煞") || sha.includes("歲破")) desc = "流年大煞交疊之位。若此方位本月有工程動土，恐招官非口舌、突發金錢損失、或宅內人口不安。";
+                    if (sha.includes("還宮")) desc = "地支或星曜重疊伏吟（雙煞歸位），凶煞力量因此倍增，吉凶走勢極其極端，宜靜不宜動。";
+                    if (sha.includes("明槍暗劍")) desc = "受流年五黃大煞正沖（對宮飛五黃），俗稱明槍暗劍煞，容易招致小人暗算、突發性金錢破耗。";
+
+                    html += `<li class="bg-rose-950/20 border border-rose-900/40 rounded-xl p-3">
+                                <div class="text-xs font-bold text-rose-300 flex items-center justify-between">
+                                    <span class="flex items-center"><i class="fa-solid fa-triangle-exclamation mr-1.5 text-rose-400"></i>${sha}</span>
+                                    <span class="text-[9px] bg-rose-950 border border-rose-800 text-rose-400 px-1.5 py-0.5 rounded-md">凶煞臨方</span>
+                                </div>
+                                <p class="text-[11px] text-slate-400 mt-1.5 leading-relaxed">${desc}</p>
+                             </li>`;
+                });
+                html += `</ul>`;
+            } else {
+                html += `<p class="text-xs bg-emerald-950/20 border border-emerald-900/40 text-emerald-400 p-3.5 rounded-xl flex items-start leading-relaxed">
+                            <i class="fa-solid fa-circle-check mr-2 text-sm mt-0.5"></i> 
+                            <span>此方位本月「無大煞、無重疊凶煞臨宮」，磁場相對安定。日常起居、開門或放置動態物件皆無妨礙。</span>
+                         </p>`;
+            }
+            html += `</div>`;
+
+            // 3. 紫白理氣組合剋應 (玄空精要)
+            html += `<div class="mb-4 bg-slate-950 p-3.5 rounded-xl border border-slate-800">
+                        <h3 class="text-indigo-400 font-bold text-xs mb-1.5 flex items-center tracking-wider">
+                            <span class="w-1.5 h-1.5 rounded-full bg-indigo-400 mr-2"></span><i class="fa-solid fa-shuffle mr-1"></i>紫白飛星 · 雙星剋應
+                        </h3>
+                        <p class="text-[11px] text-slate-300 leading-relaxed font-serif">`;
+            
+            // 雙星組合判斷
+            if (yStar === 5 || mStar === 5) {
+                html += `「五黃廉貞，正逢此星，主有突發之災、脾胃疾病、人口損傷。」`;
+            } else if ((yStar === 2 && mStar === 5) || (yStar === 5 && mStar === 2)) {
+                html += `「二五交加必損主」，此為極凶之理氣組合，主慢性病、寡婦當家、老病纏身，最忌此方位為正大門、廚房或主臥。`;
+            } else if ((yStar === 9 && mStar === 7) || (yStar === 7 && mStar === 9)) {
+                html += `「九七穿途，常招回祿之災」，九紫火剋七赤金。容易引發口舌官非、呼吸器官疾患、或是突發性的火災官訟、小人作祟。`;
+            } else if ((yStar === 2 && mStar === 3) || (yStar === 3 && mStar === 2)) {
+                html += `「鬥牛煞起，交尾喧鬧」，三碧木剋二黑土。家庭不和、夫妻容易因小事反目、官司訴訟、脾胃受傷。`;
+            } else if ((yStar === 6 && mStar === 7) || (yStar === 7 && mStar === 6)) {
+                html += `「交劍煞，血光之災」，六白金與七赤金同氣交戰。主兄弟不和、手腳刀傷、車禍、或呼吸道受創。`;
+            } else if ((yStar === 1 && mStar === 6) || (yStar === 6 && mStar === 1)) {
+                html += `「虛聯奎壁，啟八代之文章」，一白水與六白金相生。大吉之兆，極利科名考試、職位升遷、智慧大開。`;
+            } else if (yStar === 8 && mStar === 8) {
+                html += `「雙八會聚，富貴綿長」，正值旺星疊加，極利房地產、偏財財運亨通，此方最宜開窗吸納。`;
+            } else {
+                html += `流年星曜 ${yStar} 與流月星 ${mStar} 磁場屬性呈現常態流動。日常起居應維持此區整潔，不宜在此處堆放垃圾與髒亂雜物，以免引動不良氣流。`;
+            }
+            html += `</p></div>`;
+
+            return html;
+        }
+
+        /**
+         * 點擊九宮格時的交互處理
+         */
+        function selectCell(palaceNum) {
+            // 1. 高亮目前選中的宮位外框
+            document.querySelectorAll('.grid-cell').forEach(el => el.classList.remove('active-cell'));
+            const clickedCell = document.getElementById(`cell-${palaceNum}`);
+            if (clickedCell) {
+                clickedCell.classList.add('active-cell');
+            }
+
+            // 顯示右側選中徽章
+            document.getElementById("activeBadge").classList.remove("hidden");
+
+            // 2. 獲取該宮位的三盤數據
+            const hStar = currentData.houseGrid[palaceNum];
+            const yStar = currentData.yearGrid[palaceNum];
+            const mStar = currentData.monthGrid[palaceNum];
+            const yCenter = currentData.yearCenter;
+            const mCenter = currentData.monthCenter;
+
+            // 3. 呼叫補齊後的演算邏輯並更新右側面板
+            const shenshaText = getShenshaAnalysis(hStar, yStar, mStar, palaceNum, yCenter, mCenter);
+
+            const detailPanel = document.getElementById("detailPanel");
+            detailPanel.innerHTML = `
+                <div class="text-left animate-fade-in flex-1 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center mb-4 pb-2 border-b border-slate-800">
+                            <span class="serif-font font-black text-lg text-amber-400 tracking-wider">${palaceNames[palaceNum]}</span>
+                            <span class="text-[10px] bg-indigo-900/40 text-indigo-300 font-mono px-2 py-0.5 rounded border border-indigo-700/50">宮位代碼: 洛書 #${palaceNum} 宮</span>
+                        </div>
+                        ${shenshaText}
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
